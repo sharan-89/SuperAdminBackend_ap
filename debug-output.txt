@@ -1,0 +1,8 @@
+--- Debug Run at 2026-01-23T04:36:00.595Z ---
+DB_HOST: 35.188.115.142
+DB_USER: bharath
+DB_PASSWORD length: 17
+DB_PASSWORD (first 2): MT
+Attempting to connect...
+❌ Connection Failed: Access denied for user 'bharath'@'157.50.80.150' (using password: YES)
+Error Code: ER_ACCESS_DENIED_ERROR

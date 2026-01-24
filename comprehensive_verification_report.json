@@ -1,0 +1,98 @@
+{
+  "passed": [
+    {
+      "test": "POST /auth/login",
+      "status": 200,
+      "description": "Superadmin Login",
+      "dataPreview": "{\"message\":\"Login Successful\",\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4YWNiZG"
+    },
+    {
+      "test": "GET /auth/superadmin/all-candidates",
+      "status": 200,
+      "description": "Get all candidates (primary method)",
+      "dataPreview": "{\"candidates\":[{\"id\":\"4f4e3e5c-29da-43d0-bbb0-b494426ab1ff\",\"candidateCode\":\"CAN001\",\"name\":\"Updated"
+    },
+    {
+      "test": "GET /auth/superadmin/all-candidates?includeDeleted=true",
+      "status": 200,
+      "description": "Get all candidates including deleted",
+      "dataPreview": "{\"candidates\":[{\"id\":\"4f4e3e5c-29da-43d0-bbb0-b494426ab1ff\",\"candidateCode\":\"CAN001\",\"name\":\"Updated"
+    },
+    {
+      "test": "GET /auth/superadmin/dashboard-stats",
+      "status": 200,
+      "description": "Dashboard Statistics",
+      "dataPreview": "{\"totalUsers\":0,\"activeAdmins\":0,\"creditsSold\":0,\"verificationsPending\":0,\"activeJobs\":0,\"totalCours"
+    },
+    {
+      "test": "GET /auth/superadmin/all-admins",
+      "status": 200,
+      "description": "Get all admins",
+      "dataPreview": "{\"admins\":[{\"id\":\"52c116f1-a4d8-405b-97cb-13dcb3b3b3de\",\"username\":\"john.doe\",\"name\":\"John Doe\",\"ema"
+    },
+    {
+      "test": "GET /auth/superadmin/all-data",
+      "status": 200,
+      "description": "Get all admins and candidates",
+      "dataPreview": "{\"admins\":[{\"id\":\"52c116f1-a4d8-405b-97cb-13dcb3b3b3de\",\"username\":\"john.doe\",\"name\":\"John Doe\",\"ema"
+    },
+    {
+      "test": "GET /job-candidates/simple/jobs-with-candidates?organizationId=superadmin",
+      "status": 200,
+      "description": "List jobs with candidates (superadmin org)",
+      "dataPreview": "{\"jobs\":[]}"
+    },
+    {
+      "test": "GET /job-candidates/simple/jobs?organizationId=superadmin",
+      "status": 200,
+      "description": "List all jobs (superadmin org)",
+      "dataPreview": "{\"jobs\":[]}"
+    }
+  ],
+  "failed": [
+    {
+      "test": "GET /candidates/all",
+      "status": 403,
+      "error": "Access denied: Admin only",
+      "description": "Get all candidates (alternative endpoint)"
+    }
+  ],
+  "skipped": [
+    {
+      "test": "GET /candidates/profile",
+      "reason": "Requires candidate token (not superadmin)",
+      "description": "Get own candidate profile"
+    },
+    {
+      "test": "PUT /candidates/profile",
+      "reason": "Requires candidate token (not superadmin)",
+      "description": "Update own candidate profile"
+    },
+    {
+      "test": "GET /verifications/my-verification",
+      "reason": "Requires candidate token",
+      "description": "Get my verification status"
+    },
+    {
+      "test": "GET /verifications/my-details",
+      "reason": "Requires candidate token",
+      "description": "Get my verification details"
+    },
+    {
+      "test": "GET /verifications/documents",
+      "reason": "Requires candidate token",
+      "description": "Get my verification documents"
+    },
+    {
+      "test": "POST /auth/superadmin/candidates/test-id-123/soft-delete",
+      "reason": "Would modify data - test ID does not exist",
+      "description": "Soft delete candidate"
+    },
+    {
+      "test": "POST /auth/superadmin/candidates/test-id-123/restore",
+      "reason": "Would modify data - test ID does not exist",
+      "description": "Restore candidate"
+    }
+  ],
+  "total": 16
+}

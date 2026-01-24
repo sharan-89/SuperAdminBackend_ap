@@ -1,0 +1,109 @@
+﻿≡ƒÜÇ Checking if server is already running...
+Γä╣∩╕Å  Server not running. Starting new instance...
+≡ƒÜÇ Starting server...
+
+Γ£à Server started successfully
+
+======================================================================
+COMPREHENSIVE API TESTING - ALL ENDPOINTS
+======================================================================
+
+ΓöüΓöüΓöü HEALTH CHECKS ΓöüΓöüΓöü
+Γ£à GET /health - 200 Health check
+Γ£à GET /ready - 200 Readiness check
+
+ΓöüΓöüΓöü AUTH ROUTES (/auth) ΓöüΓöüΓöü
+Γ£à POST /auth/signup - 400 Create new user
+Γ£à POST /auth/login - 401 Login as superadmin
+Γ£à POST /auth/candidate/login - 401 Candidate login
+Γ£à GET /auth/me - 401 Get current user info
+Γ£à POST /auth/refresh - 403 Refresh access token
+Γ¥î POST /auth/create-admin - 429 Failed
+Γ¥î GET /auth/admins - 429 Failed
+Γ¥î GET /auth/admins-credits - 429 Failed
+Γ¥î GET /auth/admins-payments - 429 Failed
+Γ¥î POST /auth/logout - 429 Failed
+Γ¥î GET /auth/admin/sessions?userId=1 - 429 Failed
+Γ¥î POST /auth/admin/revoke-session - 429 Failed
+Γ¥î GET /auth/superadmin/all-admins - 429 Failed
+Γ¥î GET /auth/superadmin/all-data - 429 Failed
+Γ¥î GET /auth/superadmin/dashboard-stats - 429 Failed
+Γ¥î GET /auth/superadmin/all-candidates - 429 Failed
+
+ΓöüΓöüΓöü ORGANIZATION ROUTES (/organizations) ΓöüΓöüΓöü
+Γ£à GET /organizations/superadmin/users - 401 Get organization users
+Γ£à GET /organizations/superadmin/roles - 401 Get organization roles
+Γ£à GET /organizations/superadmin/vendors - 401 Get organization vendors
+
+ΓöüΓöüΓöü USER ROUTES (/users) ΓöüΓöüΓöü
+Γ£à GET /users/superadmin/all - 401 Get all users
+
+ΓöüΓöüΓöü ROLE ROUTES (/roles) ΓöüΓöüΓöü
+Γ£à POST /roles/ - 401 Create role (with organizationId in body)
+Γ£à GET /roles/ - 401 Get all roles (no filter)
+Γ£à GET /roles/?organizationId=superadmin - 401 Get all roles (with organizationId query)
+Γ£à GET /roles/superadmin/overview - 401 Get superadmin role overview
+Γ£à GET /roles/permissions/catalog - 401 Get permissions catalog
+
+ΓöüΓöüΓöü JOB ROUTES (/jobs) ΓöüΓöüΓöü
+Γ£à POST /jobs/ - 401 Create job
+Γ£à GET /jobs/candidate - 401 Get candidate visible jobs
+Γ£à GET /jobs/ - 401 Get all jobs
+
+ΓöüΓöüΓöü VERIFICATION ROUTES (/verifications) ΓöüΓöüΓöü
+Γ£à GET /verifications/ - 401 Get all verifications
+Γ£à GET /verifications/documents - 401 Get candidate documents (may fail - needs candidate auth)
+Γ£à GET /verifications/my-verification - 401 Get candidate verification (may fail - needs candidate auth)
+Γ£à GET /verifications/my-details - 401 Get candidate verification details (may fail - needs candidate auth)
+ΓÅ¡∩╕Å  POST /verifications/documents - SKIPPED (Requires file upload)
+Γ£à PUT /verifications/documents/1/status - 401 Update document status
+
+======================================================================
+TEST SUMMARY
+======================================================================
+Total Endpoints: 36
+Γ£à Passed (Working): 24
+Γ¥î Failed (Not Working): 11
+ΓÅ¡∩╕Å  Skipped: 1
+Success Rate: 68.6%
+======================================================================
+
+Γ¥î FAILED ENDPOINTS:
+  1. POST /auth/create-admin
+     Status: 429
+     Error: Unknown error
+  2. GET /auth/admins
+     Status: 429
+     Error: Unknown error
+  3. GET /auth/admins-credits
+     Status: 429
+     Error: Unknown error
+  4. GET /auth/admins-payments
+     Status: 429
+     Error: Unknown error
+  5. POST /auth/logout
+     Status: 429
+     Error: Unknown error
+  6. GET /auth/admin/sessions?userId=1
+     Status: 429
+     Error: Unknown error
+  7. POST /auth/admin/revoke-session
+     Status: 429
+     Error: Unknown error
+  8. GET /auth/superadmin/all-admins
+     Status: 429
+     Error: Unknown error
+  9. GET /auth/superadmin/all-data
+     Status: 429
+     Error: Unknown error
+  10. GET /auth/superadmin/dashboard-stats
+     Status: 429
+     Error: Unknown error
+  11. GET /auth/superadmin/all-candidates
+     Status: 429
+     Error: Unknown error
+
+ΓÅ¡∩╕Å  SKIPPED ENDPOINTS:
+  1. POST /verifications/documents - Upload document (candidate/superadmin)
+
+≡ƒ¢æ Stopping server...

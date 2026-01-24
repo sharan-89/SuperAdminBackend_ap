@@ -1,0 +1,1 @@
+DBS: information_schema, mysql, performance_schema, superadmin, sys, talentgrid

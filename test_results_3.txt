@@ -1,0 +1,74 @@
+﻿≡ƒÜÇ Checking if server is already running...
+Γä╣∩╕Å  Server not running. Starting new instance...
+≡ƒÜÇ Starting server...
+
+Γ£à Server started successfully
+
+======================================================================
+COMPREHENSIVE API TESTING - ALL ENDPOINTS
+======================================================================
+
+ΓöüΓöüΓöü HEALTH CHECKS ΓöüΓöüΓöü
+Γ£à GET /health - 200 Health check
+Γ£à GET /ready - 200 Readiness check
+
+ΓöüΓöüΓöü AUTH ROUTES (/auth) ΓöüΓöüΓöü
+Γ£à POST /auth/signup - 400 Create new user
+Γ£à POST /auth/login - 401 Login as superadmin
+Γ£à POST /auth/candidate/login - 401 Candidate login
+Γ£à GET /auth/me - 401 Get current user info
+Γ£à POST /auth/refresh - 403 Refresh access token
+Γ£à POST /auth/create-admin - 401 Create organization with admin
+Γ£à GET /auth/admins - 401 List all admin organizations
+Γ£à GET /auth/admins-credits - 401 List all admin credits
+Γ£à GET /auth/admins-payments - 401 List all admin payments
+Γ£à POST /auth/logout - 401 Logout
+Γ£à GET /auth/admin/sessions?userId=1 - 401 Get user sessions
+Γ£à POST /auth/admin/revoke-session - 401 Revoke session
+Γ£à GET /auth/superadmin/all-admins - 401 Get all admins
+Γ£à GET /auth/superadmin/all-data - 401 Get all admins and candidates
+Γ£à GET /auth/superadmin/dashboard-stats - 401 Get dashboard statistics
+Γ£à GET /auth/superadmin/all-candidates - 401 Get all candidates
+
+ΓöüΓöüΓöü ORGANIZATION ROUTES (/organizations) ΓöüΓöüΓöü
+Γ£à GET /organizations/superadmin/users - 401 Get organization users
+Γ£à GET /organizations/superadmin/roles - 401 Get organization roles
+Γ£à GET /organizations/superadmin/vendors - 401 Get organization vendors
+
+ΓöüΓöüΓöü USER ROUTES (/users) ΓöüΓöüΓöü
+Γ£à GET /users/superadmin/all - 401 Get all users
+
+ΓöüΓöüΓöü ROLE ROUTES (/roles) ΓöüΓöüΓöü
+Γ£à POST /roles/ - 401 Create role (with organizationId in body)
+Γ£à GET /roles/ - 401 Get all roles (no filter)
+Γ£à GET /roles/?organizationId=superadmin - 401 Get all roles (with organizationId query)
+Γ£à GET /roles/superadmin/overview - 401 Get superadmin role overview
+Γ£à GET /roles/permissions/catalog - 401 Get permissions catalog
+
+ΓöüΓöüΓöü JOB ROUTES (/jobs) ΓöüΓöüΓöü
+Γ£à POST /jobs/ - 401 Create job
+Γ£à GET /jobs/candidate - 401 Get candidate visible jobs
+Γ£à GET /jobs/ - 401 Get all jobs
+
+ΓöüΓöüΓöü VERIFICATION ROUTES (/verifications) ΓöüΓöüΓöü
+Γ£à GET /verifications/ - 401 Get all verifications
+Γ£à GET /verifications/documents - 401 Get candidate documents (may fail - needs candidate auth)
+Γ£à GET /verifications/my-verification - 401 Get candidate verification (may fail - needs candidate auth)
+Γ£à GET /verifications/my-details - 401 Get candidate verification details (may fail - needs candidate auth)
+ΓÅ¡∩╕Å  POST /verifications/documents - SKIPPED (Requires file upload)
+Γ£à PUT /verifications/documents/1/status - 401 Update document status
+
+======================================================================
+TEST SUMMARY
+======================================================================
+Total Endpoints: 36
+Γ£à Passed (Working): 35
+Γ¥î Failed (Not Working): 0
+ΓÅ¡∩╕Å  Skipped: 1
+Success Rate: 100.0%
+======================================================================
+
+ΓÅ¡∩╕Å  SKIPPED ENDPOINTS:
+  1. POST /verifications/documents - Upload document (candidate/superadmin)
+
+≡ƒ¢æ Stopping server...

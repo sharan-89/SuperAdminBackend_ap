@@ -1,0 +1,14 @@
+--- Database Connection Diagnostic ---
+Timestamp: 2026-01-24T07:49:24.306Z
+Host: 35.188.115.142
+User: bharath
+Port: 3306
+Password length: 9
+
+Testing: Standard Connection (No SSL)...
+❌ Failed: Standard Connection (No SSL)
+Error Code: ER_ACCESS_DENIED_ERROR
+Error Message: Access denied for user 'bharath'@'175.101.143.5' (using password: YES)
+
+Testing: Connection with SSL (No validation)...
+✅ Success: Connection with SSL (No validation)

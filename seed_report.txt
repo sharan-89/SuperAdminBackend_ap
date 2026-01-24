@@ -1,0 +1,4 @@
+﻿[Config] Access token expiration: 3600 seconds (60 minutes)
+Connecting to database...
+Γ£à MySQL connection pool created successfully
+Γ£à MySQL connection pools closed

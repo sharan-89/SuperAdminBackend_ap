@@ -1,0 +1,1 @@
+{"status":"healthy","service":"superadmin-service","timestamp":"2026-01-23T05:14:42.697Z"}

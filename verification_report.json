@@ -1,0 +1,34 @@
+{
+  "passed": [
+    {
+      "test": "POST /auth/login",
+      "status": 200,
+      "description": "Login as superadmin"
+    },
+    {
+      "test": "GET /auth/superadmin/all-candidates",
+      "status": 200,
+      "description": "Get all candidates (Superadmin endpoint)"
+    },
+    {
+      "test": "GET /auth/superadmin/dashboard-stats",
+      "status": 200,
+      "description": "Superadmin Dashboard Statistics"
+    }
+  ],
+  "failed": [
+    {
+      "test": "GET /job-candidates/simple/jobs-with-candidates",
+      "status": 400,
+      "error": "organizationId query parameter is required",
+      "description": "List jobs with candidate details"
+    },
+    {
+      "test": "GET /job-candidates/simple/jobs",
+      "status": 400,
+      "error": "organizationId query parameter is required",
+      "description": "List all jobs"
+    }
+  ],
+  "total": 5
+}

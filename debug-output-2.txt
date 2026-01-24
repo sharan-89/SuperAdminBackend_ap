@@ -1,0 +1,8 @@
+DB_PASSWORD length: 17
+DB_PASSWORD chars: 77, 84, 51, 120, 97, 76, 114, 110, 121, 62, 94, 92, 34, 102, 117, 77, 69
+DB_PASSWORD value: MT3xaLrny>^\"fuME
+❌ Connection Failed: Access denied for user 'bharath'@'157.50.80.150' (using password: YES)
+DB_PASSWORD length: 16
+DB_PASSWORD chars: 77, 84, 51, 120, 97, 76, 114, 110, 121, 62, 94, 34, 102, 117, 77, 69
+DB_PASSWORD value: MT3xaLrny>^"fuME
+❌ Connection Failed: Access denied for user 'bharath'@'157.50.80.150' (using password: YES)

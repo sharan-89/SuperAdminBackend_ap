@@ -1,0 +1,13 @@
+--- Library-Based Connection Verification ---
+Timestamp: 2026-01-24T07:52:13.707Z
+
+Testing connectDB()...
+✅ connectDB() successful
+
+Testing getDB("superadmin")...
+✅ getDB("superadmin") successful
+
+Testing getDB("nonexistent")...
+ℹ️ getDB("nonexistent") caught expected error: Database stent does not exist. Please initialize the organization first.
+
+--- VERIFICATION SUCCESSFUL ---
